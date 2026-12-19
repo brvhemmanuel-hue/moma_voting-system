@@ -87,7 +87,7 @@ export default async function FinalResultsPage() {
                           <td className="p-2 text-center text-lg">{result.yesCount}</td>
                           <td className="p-2 text-center">{result.yesPercent}%</td>
                         </tr>
-                        <tr className={!result.isElected && result.totalVotes > 0 && !result.isTie ? "bg-red-50 font-bold" : ""}>
+                        <tr className={!result.isElected && result.totalVotes > 0 ? "bg-red-50 font-bold" : ""}>
                           <td className="flex items-center gap-1.5 p-2"><XCircle size={15} className="text-red-600" /> NO (Reject)</td>
                           <td className="p-2 text-center text-lg">{result.noCount}</td>
                           <td className="p-2 text-center">{result.noPercent}%</td>
@@ -120,11 +120,23 @@ export default async function FinalResultsPage() {
                 {result.isUnopposed ? (
                   <div
                     className={`rounded-2xl border-4 bg-white p-5 shadow-sm ${
-                      result.isTie || !result.isElected ? "border-red-400" : "border-emerald-500"
+                      result.totalVotes === 0
+                        ? "border-slate-300"
+                        : result.isElected
+                          ? "border-emerald-500"
+                          : "border-red-400"
                     }`}
                   >
-                    <h5 className={`mb-3 font-heading font-extrabold ${result.isTie || !result.isElected ? "text-red-600" : "text-emerald-600"}`}>
-                      {result.isTie ? "TIE — NO WINNER" : result.isElected ? "ELECTED" : "NOT ELECTED"}
+                    <h5
+                      className={`mb-3 font-heading font-extrabold ${
+                        result.totalVotes === 0
+                          ? "text-slate-500"
+                          : result.isElected
+                            ? "text-emerald-600"
+                            : "text-red-600"
+                      }`}
+                    >
+                      {result.totalVotes === 0 ? "NO VOTES RECORDED" : result.isElected ? "ELECTED" : "NOT ELECTED"}
                     </h5>
                     <Image
                       src={result.candidates[0]?.photo || "/images/default-avatar.png"}
@@ -141,6 +153,7 @@ export default async function FinalResultsPage() {
                       <span className="badge-green">YES: {result.yesCount}</span>
                       <span className="badge-red">NO: {result.noCount}</span>
                     </div>
+                    <p className="mt-3 text-xs text-slate-400">Elected with 50% or more YES votes</p>
                   </div>
                 ) : result.isTie ? (
                   <div className="rounded-2xl border-4 border-red-400 bg-white p-5 shadow-sm">
