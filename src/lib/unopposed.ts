@@ -1,11 +1,10 @@
 /**
  * Rule for a position with ONE candidate (a YES / NO vote):
- *   - the candidate is ELECTED when YES is 50% or more of the votes cast
- *     (an exact 50/50 split counts as a win);
- *   - with less than 50% YES the candidate is NOT elected;
+ *   - the candidate is ELECTED only with MORE THAN 50% YES votes;
+ *   - exactly 50% (or less) is NOT elected;
  *   - with no votes yet there is no result.
  *
- * Decided with whole-number maths (yes * 2 >= total) so rounding can never
+ * Decided with whole-number maths (yes * 2 > total) so rounding can never
  * change an outcome.
  */
 export interface UnopposedOutcome {
@@ -29,6 +28,6 @@ export function unopposedOutcome(yes: number, no: number): UnopposedOutcome {
     total,
     yesPercent: percent(yes, total),
     noPercent: percent(no, total),
-    isElected: total > 0 && yes * 2 >= total,
+    isElected: total > 0 && yes * 2 > total,
   };
 }

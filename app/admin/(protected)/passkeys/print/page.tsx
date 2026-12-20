@@ -52,7 +52,7 @@ export default async function PrintPasskeysPage({ searchParams }: { searchParams
           {rows.map((r) => (
             <div
               key={r.id}
-              className="break-inside-avoid rounded-lg border-2 border-dashed border-slate-400 bg-white p-4 text-center print:rounded-none"
+              className="break-inside-avoid rounded-lg border-2 border-dashed border-slate-400 bg-white p-4 text-center print:rounded-none print:px-3 print:py-2"
             >
               <div className="mb-2 flex items-center justify-center gap-2">
                 <Image src={SCHOOL_LOGO_PATH} alt="" width={34} height={34} className="rounded-full" />

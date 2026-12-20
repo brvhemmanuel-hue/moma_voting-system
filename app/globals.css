@@ -101,15 +101,45 @@ body {
 
 @media print {
   @page {
+    size: A4 portrait;
     margin: 10mm;
   }
+
+  /* The screen layout pins html/body to the window height and hides overflow
+     (to stop sideways scrolling on phones). Left as-is, Chrome would treat the
+     body as ONE page tall and cut off everything after it — blank pages 2+. */
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  /* Print backgrounds (blue header bars, badges) even when the browser's
+     "Background graphics" option is off. */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .min-h-screen {
+    min-height: 0 !important;
+  }
+
   .no-print {
     display: none !important;
   }
-  body {
-    background: white !important;
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1;
   }
-  .page-break {
-    page-break-after: always;
+
+  /* Never split a block across two pages; let blocks flow one after another
+     so pages fill up without big gaps. */
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

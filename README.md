@@ -100,11 +100,14 @@ It creates the database tables and the admin account, and replies with
 
 ### 2.6 Run the election
 1. **Positions** → add each post. **Candidates** → add candidates (photo + manifesto).
-   A position with exactly **one** candidate automatically becomes a **YES / NO** vote.
+   A position with exactly **one** candidate automatically becomes a **YES / NO** vote: the candidate
+   is **elected only with MORE THAN 50% YES votes** (exactly 50% or less = not elected).
 2. **Pass Keys** → choose how many, digits, and an optional batch label → **Generate**.
 3. **Print Slips** (or **Export CSV**) and distribute. Use batch labels (class, house, polling desk)
    to track who received which slips.
-4. Watch **Live Results**; print the **Final Report** when done.
+4. Watch **Live Results**; print the **Final Report** when done. In the print window choose
+   **Save as PDF**, paper **A4**, and untick **Headers and footers** for a clean page
+   (that date/web-address line is added by the browser, not by this app).
 
 Admin tips: the **Pass Keys** table filters by status/batch and searches by number. Unused keys can be
 deleted (single, whole batch, or all); **used keys can never be deleted individually**.

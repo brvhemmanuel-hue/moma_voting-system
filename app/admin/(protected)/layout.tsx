@@ -9,9 +9,9 @@ export default async function AdminProtectedLayout({ children }: { children: Rea
   }
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-slate-100 print:min-h-0 print:bg-white">
       <AdminNav />
-      <div className="mx-auto max-w-7xl px-4 py-8">{children}</div>
+      <div className="mx-auto max-w-7xl px-4 py-8 print:max-w-none print:p-0">{children}</div>
     </div>
   );
 }

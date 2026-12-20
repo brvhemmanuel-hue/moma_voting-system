@@ -6,8 +6,8 @@ import { unopposedOutcome } from "./unopposed";
  * Computes live standings for every position, mirroring the original
  * PHP system's logic:
  *  - A position with exactly one candidate is treated as a YES/NO
- *    vote ("unopposed"): elected with 50% or more YES, otherwise not
- *    elected (see unopposed.ts).
+ *    vote ("unopposed"): elected only with MORE THAN 50% YES, otherwise
+ *    not elected (see unopposed.ts).
  *  - A position with 2+ candidates is a normal plurality contest.
  *  - Ties (equal top vote counts) are flagged instead of declaring
  *    a winner.
@@ -40,7 +40,7 @@ export async function getElectionResults(): Promise<PositionResult[]> {
       `) as { no_count: number }[];
 
       const { total, yesPercent, noPercent, isElected } = unopposedOutcome(yes_count, no_count);
-      // A single candidate can't "tie": 50% YES or more elects, less does not.
+      // A single candidate can't "tie": more than 50% YES elects, anything else does not.
       const isTie = false;
 
       results.push({

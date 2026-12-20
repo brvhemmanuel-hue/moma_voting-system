@@ -51,7 +51,7 @@ export function ResultsGrid({ results }: { results: PositionResult[] }) {
                       <AlertTriangle size={11} strokeWidth={2.5} />
                       TIE
                     </span>
-                  ) : (result.yesPercent ?? 0) >= 50 && (result.totalVotes ?? 0) > 0 ? (
+                  ) : result.isElected ? (
                     <span className="badge-gold absolute -top-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 shadow">
                       <Crown size={11} strokeWidth={2.5} />
                       LEADING
